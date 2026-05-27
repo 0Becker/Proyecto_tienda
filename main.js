@@ -512,7 +512,7 @@ TAREAS:
 - Cerrar modal
 */
 
-loginBtn.addEventListener("click",() => {
+accountBtn.addEventListener("click",() => {
   loginModal.classList.toggle("hidden");
   const credentials = { username: 'johnd', password: 'm38rmF$' };
 fetch('https://fakestoreapi.com/auth/login', {
