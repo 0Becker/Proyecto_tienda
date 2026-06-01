@@ -162,14 +162,22 @@ products.forEach(product => {
 
 
 function getProducts() {
-
-  // TODO
-
+  fetch("https://fakestoreapi.com/products")
+    .then(res => res.json())
+    .then(data => {
+      products = data;
+      console.log(products);
+      // Pintar productos
+      products.forEach(product => {
+        renderProducts(product);
+      });
+    })
+    .catch(error => console.error("Error fetching products:", error));
 }
 
 
 // ========================================
-// FASE 1 - RENDER PRODUCTOS
+// FASE 1 - RENDER PRODUCTOS MARCOS
 // ========================================
 
 /*
@@ -194,7 +202,7 @@ Usar:
 
 /*
 ========================================
-PISTA RENDERIZADO
+PISTA RENDERIZADO 
 ========================================
 
 Ejemplo creando una card:
@@ -211,52 +219,86 @@ productsContainer.appendChild(card);
 */
 
 
-function renderProducts(productsArray) {
-  productsContainer.innerHTML = "";
-  // TODO
-  productsArray.forEach(product => {
-    const card = document.createElement("article");
-    card.classList.add("product-card");
-    card.innerHTML = `
-      <h2 class="product-title">${product.title}</h2>
-          <div class="product-image">
-      <img src="${product.image}"  alt="${product.title}">
-            </div>
+//funcion pintarTarjeta
+//funcion pintarTarjeta
+function renderProducts(product) {
 
-      <p class="product-price">Precio: $${product.price}</p>
-              <div class="product-info">
+  //Crear los elementos
+  const tarjeta = document.createElement("article");
+  const contenedorImagen = document.createElement("div");
+  const imageProduct = document.createElement("img");
+  const info = document.createElement("div");
+  const categoryProduct = document.createElement("p");
+  const titleProduct = document.createElement("h3");
+  const priceProduct = document.createElement("p");
+  const buttons = document.createElement("div");
+  const addBtn = document.createElement("button");
+  const favBtn = document.createElement("button");
 
-      <p>Categoría: ${product.category}</p>
-      </div>
-      
-          <div class="card-actions">
+  //asignar clases a los elementos 
+  tarjeta.classList.add("product-card");
+  contenedorImagen.classList.add("product-image");
+  imageProduct.setAttribute("src", product.image);
+  imageProduct.setAttribute("alt", product.description);
+  info.classList.add("product-info");
+  categoryProduct.classList.add("product-category");
+  titleProduct.classList.add("product-title");
+  priceProduct.classList.add("product-price");
+  buttons.classList.add("card-actions");
+  addBtn.classList.add("add-btn");
+  favBtn.classList.add("fav-btn");
 
-            <button class="add-btn">
+  // Rellenar el contenido con los datos de la API
+  categoryProduct.textContent = product.category;
+  titleProduct.textContent = product.title;
+  priceProduct.textContent = `${product.price} €`;
+  addBtn.textContent = "Añadir";
 
-              Añadir
+  // Comprobar si este producto ya es un favorito guardado para poner el emoji correcto
+  const esFavorito = favorites.some(fav => fav.id === product.id);
+  favBtn.textContent = esFavorito ? "❤️" : "🤍";
 
-            </button>
+  // --- EVENTO DE FAVORITOS ---
+  favBtn.addEventListener('click', () => {
+    // Revisar si el producto ya está en la lista de favoritos
+    const index = favorites.findIndex(fav => fav.id === product.id);
 
-            <button class="fav-btn">
+    if (index === -1) {
+      // Si no está, lo agregamos al array
+      favorites.push(product);
+      favBtn.textContent = "❤️";
+      console.log('Agregado a favoritos:', product.title);
+    } else {
+      // Si ya está, lo eliminamos del array
+      favorites.splice(index, 1);
+      favBtn.textContent = "🤍";
+      console.log('Eliminado de favoritos:', product.title);
+    }
 
-              🤍
-
-            </button>
-
-          </div>
-          `
-
-    productsContainer.appendChild(card);
-    // console.log(productsArray);
+    // Guardar la lista actualizada en LocalStorage convirtiéndola en texto
+    localStorage.setItem('favorites', JSON.stringify(favorites));
   });
 
+  //Insertar los elementos en la card
+  tarjeta.prepend(contenedorImagen);
+  tarjeta.append(info);
+  contenedorImagen.append(imageProduct);
+  info.append(categoryProduct, titleProduct, priceProduct, buttons);
+  buttons.prepend(addBtn);
+  buttons.append(favBtn);
 
-  // TODO
+  //seleccionamos contenedor donde insertar todo
+  const container = document.querySelector('#productsContainer');
+
+  //añadimos la tarjeta en el contenedor final ya con su botón listo
+  if (container) {
+    container.prepend(tarjeta);
+  }
 }
-
+console.log(favorites);
 
 // ========================================
-// FASE 2 - CATEGORÍAS
+// FASE 2 - CATEGORÍAS BECKER
 // ========================================
 
 /*
@@ -382,9 +424,8 @@ function filterProducts() {
 
 
 
-
 // ========================================
-// EVENTOS FILTROS
+// EVENTOS FILTROS BECKER
 // ========================================
 
 searchInput.addEventListener(
@@ -404,7 +445,7 @@ sortSelect.addEventListener(
 
 
 // ========================================
-// FASE 3 - CARRITO
+// FASE 3 - CARRITO MGUTIERRES
 // ========================================
 
 /*
@@ -475,13 +516,55 @@ MOSTRAR:
 
 function renderCart() {
 
-  // TODO
+  cartContainer.innerHTML = "";
+
+  let total = 0;
+
+  cart.forEach(item => {
+
+    total += item.price * item.quantity;
+
+    cartContainer.innerHTML += `
+
+      <div class="cart-item">
+
+        <div class="cart-item-info">
+
+          <p class="cart-item-title">
+
+            ${item.title}
+
+          </p>
+
+          <p class="cart-item-price">
+
+            ${item.quantity} x ${item.price}€
+
+          </p>
+
+        </div>
+
+        <button
+          class="remove-btn"
+          onclick="removeFromCart(${item.id})"
+        >
+          X
+        </button>
+
+      </div>
+
+    `;
+
+  });
+
+  cartTotal.textContent =
+    total.toFixed(2) + "€";
 
 }
 
 
 // ========================================
-// FASE 4 - LOCAL STORAGE
+// FASE 4 - LOCAL STORAGE MGUTIERRES
 // ========================================
 
 /*
@@ -498,14 +581,8 @@ Guardar carrito en localStorage.
 PISTA:
 JSON.stringify()
 */
-
-
-
-
 function saveCart() {
-
-  // TODO
-
+  localStorage.setItem("cart", JSON.stringify(cart));
 }
 
 
@@ -517,17 +594,24 @@ PISTA:
 JSON.parse()
 */
 
-function loadCart() {
 
-  // TODO
-
+function loadCart(){
+  let carritoGuardado = localStorage.getItem("cart");
+  if (carritoGuardado) {
+    cart = JSON.parse(carritoGuardado);
+  }
+  renderCart();
 }
 
+function clearCart() {
+  cart = [];
+  localStorage.removeItem("cart");
+  renderCart();
+}
 
 // ========================================
-// FASE 7 - FAVORITOS
+// FASE 7 - FAVORITOS MARCOS
 // ========================================
-// No aceptar en la PULL REQUES ESTA FASE 
 /*
 ========================================
 EXTRA
@@ -546,16 +630,13 @@ TAREAS:
 - Recuperar favoritos
 */
 
-function toggleFavorite(id) {
+function toggleFavorite(id){
 
-  // TODO
-
+  
 }
 
+function loadFavorites(){
 
-function loadFavorites() {
-
-  // TODO
 
 }
 
@@ -618,8 +699,6 @@ loginForm.addEventListener(
   (e) => {
     e.preventDefault();
 
-    // TODO
-
   }
 );
 
@@ -643,9 +722,14 @@ TAREAS:
 - Mostrar login si no existe
 */
 
-function checkSession() {
+function checkSession(){
 
-  // TODO
+  const token = sessionStorage.getItem("token");
+  if (!token) {
+    loginModal.classList.remove("hidden");
+  } else {
+    loginModal.classList.add("hidden");
+  }
 
 }
 
@@ -659,11 +743,13 @@ TAREAS:
 - Cerrar modal
 */
 
-function logout() {
+function logout(){
 
-  // TODO
+  sessionStorage.removeItem("token");
+  loginModal.classList.add("hidden");
 
 }
+
 
 
 // ========================================
@@ -685,9 +771,7 @@ Abrir modal login.
 accountBtn.addEventListener(
   "click",
   () => {
-
-    // TODO
-
+    loginModal.classList.remove("hidden");
   }
 );
 
@@ -700,9 +784,8 @@ Cerrar modal login.
 closeLogin.addEventListener(
   "click",
   () => {
-
-    // TODO
-
+    loginModal.classList.add("hidden");
+    loginForm.reset();
   }
 );
 
@@ -716,7 +799,9 @@ loginModal.addEventListener(
   "click",
   (e) => {
 
-    // TODO
+    if (e.target === loginModal) {
+      loginModal.classList.add("hidden");
+    }
 
   }
 );
@@ -737,9 +822,12 @@ TAREAS:
 - Comprobar sesión
 */
 
-function init() {
+function init(){
 
-  // TODO
+  getProducts();
+  loadCart();
+  loadFavorites();
+  checkSession();
 
 }
 
