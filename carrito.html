@@ -6,10 +6,7 @@
 
 <title>Checkout UI</title>
 
-
-<link rel="stylesheet" href="style.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
 
 <style>
 
@@ -191,36 +188,6 @@ input:focus{
 </head>
 
 <body>
-<nav>
-
-    <div class="nav-container">
-
-      <!-- LOGO -->
-
-      <div class="logo">
-
-        Mini<span>Shop</span>
-
-      </div>
-
-
-      <!-- BOTONES NAV -->
-
-      <div class="nav-actions">
-
-        <!-- TODO:
-        Abrir modal login
-        -->
-
-        <button class="cart-btn" id="loginBtn">
-          Mi cuenta 
-        </button>
-
-      </div>
-
-    </div>
-
-  </nav>
 
 <div class="container">
 
@@ -228,140 +195,75 @@ input:focus{
 
   <div class="checkout-layout">
 
-    <!-- FORMULARIO -->
-
     <section class="card">
-
       <h2>Datos de envío</h2>
-
-      <form>
-
+     <form id="checkoutForm">
         <div class="form-grid">
-
           <div class="input-group">
             <label>Nombre</label>
-            <input type="text">
+            <input type="text" required>
           </div>
-
           <div class="input-group">
             <label>Apellidos</label>
-            <input type="text">
+            <input type="text" required>
           </div>
-
           <div class="input-group full">
             <label>Dirección</label>
-            <input type="text">
+            <input type="text" required>
           </div>
-
           <div class="input-group">
             <label>Ciudad</label>
-            <input type="text">
+            <input type="text" required>
           </div>
-
           <div class="input-group">
             <label>Código postal</label>
-            <input type="text">
+            <input type="text" pattern="[0-9]+" title="Por favor, introduce solo números" required>
           </div>
-
           <div class="input-group">
             <label>Teléfono</label>
-            <input type="text">
+            <input type="text" pattern="[0-9]+" title="Por favor, introduce solo números" required>
           </div>
-
           <div class="input-group">
             <label>Email</label>
-            <input type="email">
+            <input type="email" required>
           </div>
-
         </div>
-
       </form>
-
     </section>
 
-    <!-- RESUMEN -->
-
     <aside class="card summary">
-
       <h2>Tu carrito</h2>
-
-      <article class="cart-item">
-
-        <img src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/iphone-16-pro-max-desert">
-
-        <div class="cart-item-info">
-
-          <p class="cart-item-title">
-            iPhone 16 Pro Max
-          </p>
-
-          <p class="cart-item-price">
-            1 x 1399€
-          </p>
-
-        </div>
-
-      </article>
-
-      <article class="cart-item">
-
-        <img src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/MQD83">
-
-        <div class="cart-item-info">
-
-          <p class="cart-item-title">
-            AirPods Pro 2
-          </p>
-
-          <p class="cart-item-price">
-            1 x 299€
-          </p>
-
-        </div>
-
-      </article>
-
-      <article class="cart-item">
-
-        <img src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/watch-s10">
-
-        <div class="cart-item-info">
-
-          <p class="cart-item-title">
-            Apple Watch Series 10
-          </p>
-
-          <p class="cart-item-price">
-            2 x 499€
-          </p>
-
-        </div>
-
-      </article>
+      
+      <div id="cartContainer"></div>
 
       <div class="total">
         <span>Total</span>
-        <span>2696€</span>
+        <span id="cartTotal">0.00€</span>
       </div>
 
-      <button class="buy-btn">
+      <button class="buy-btn" id="buyBtn">
         Comprar ahora
       </button>
 
+      <button class="buy-btn" id="checkoutBtn" style="background: var(--primary); margin-top: 10px;">
+        Volver a la tienda
+      </button>
     </aside>
 
   </div>
-
 </div>
 
-  <footer>
+<div id="successModal" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); justify-content: center; align-items: center; z-index: 999;">
+  <div style="background: white; padding: 40px; border-radius: 24px; text-align: center; max-width: 400px; width: 90%; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);">
+    <div style="font-size: 50px; margin-bottom: 15px;">🎉</div>
+    <h2 style="margin-bottom: 10px; color: var(--text);">¡Compra realizada!</h2>
+    <p id="successMessage" style="color: var(--muted); margin-bottom: 25px; line-height: 1.5;">Tu pedido ha sido procesado con éxito.</p>
+    <button id="closeModalBtn" style="border: none; background: var(--success); color: white; padding: 12px 25px; border-radius: 12px; font-weight: 600; cursor: pointer; width: 100%;">
+      Aceptar
+    </button>
+  </div>
+</div>
 
-    <p>
-
-      Proyecto Mini Ecommerce · JavaScript + Git
-
-    </p>
-
-  </footer>
+<script src="carrito.js"></script>
 </body>
 </html>
